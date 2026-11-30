@@ -44,109 +44,64 @@
 <div class="wrap">
 
 <h1>Privacy Policy</h1>
-<p class="meta">Uneaten &middot; Effective 23 November 2026</p>
 
-<div class="lede">
-  <p style="margin:0"><strong>The short version.</strong> Uneaten keeps everything on your phone.
-  There are no accounts, no sign-in, and no server belonging to us. We cannot see your
-  pantry, your shopping lists, your recipes, or what you spend &mdash; that information
-  never reaches us, because there is nowhere for it to go.</p>
-</div>
+<p class="meta">Uneaten &middot; Last updated 30 November 2026</p>
 
-<p>Three features reach the internet only when you choose to use them (barcode lookup, recipe import and sending feedback). Separately, the app sends anonymous crash reports if it crashes. All four are described in full below.</p>
+<p>Uneaten is developed by Ben Mahoney, an individual developer based in Australia.</p>
 
-<h2>What the app stores, and where</h2>
-<p>Everything you enter is written to a database file inside the app's own storage on
-your device:</p>
-<ul>
-  <li>Items in your pantry &mdash; name, quantity, unit, storage location, expiry date, tags</li>
-  <li>Shopping lists, the shops you've added, and which items you've ticked off</li>
-  <li>Prices you record, and which shop you bought each item from</li>
-  <li>Recipes you save or import, with their ingredients and steps</li>
-  <li>Records of whether you marked an item as used or wasted</li>
-  <li>Your settings, including expiry thresholds and reminder preferences</li>
-  <li>Barcodes you've scanned, stored alongside the product name so the same scan doesn't
-      need looking up twice</li>
-</ul>
-<p>This data stays on your device. It is not uploaded, backed up to us, or shared with
-anyone. It is included in your device's own backups if you have those switched on &mdash;
-those backups are governed by Apple's or Google's privacy terms, not ours.</p>
-<p><strong>Deleting it:</strong> "Clear all data" in the app's Settings removes your pantry,
-lists and recipes. Uninstalling the app removes everything, permanently. We hold no copy,
-so there is nothing for you to request from us and nothing for us to delete on your behalf.</p>
+<h2>The short version</h2>
+
+<p>Uneaten stores your pantry, shopping lists, recipes and saved purchases on your device. There are no accounts or cloud sync. Barcode lookup, recipe import, ML Kit diagnostics, crash reports and feedback can send data off your device, as described below. You can also choose to share a summary using your device&#x27;s share sheet.</p>
+
+<h2>What the app stores</h2>
+
+<p>Uneaten uses a local SQLite database for pantry items, shopping lists, shops, prices, recipes, waste records, settings and cached barcode lookups. Your operating system may include app data in device backups, depending on your settings.</p>
+
+<p>When you photograph a grocery receipt, the app puts the photo in its cache. Google ML Kit reads the text on your device. The app attempts to delete the photo after recognition succeeds or fails. The file may remain in the cache if deletion fails or the app is interrupted. The full receipt text stays in memory during review. When you confirm a save, SQLite records the selected purchase details, the receipt total and shop when available, and a SHA-256 hash of the receipt text for duplicate detection.</p>
+
+<p>“Clear all data” in Settings deletes saved pantry items, shopping lists, recipes, receipt records, prices and waste history. Uninstalling removes the app&#x27;s local storage. These actions do not delete device backups or records already sent to external services. For questions about submitted feedback or deletion, email <a href="mailto:uneatenapp@gmail.com">uneatenapp@gmail.com</a>.</p>
 
 <h2>What leaves your device</h2>
-<p>Two things, both only when you actively use the feature. (Crash reports are covered in their own section below.)</p>
 
-<h3>1. Barcode scanning</h3>
-<p>When you scan a product barcode, the app sends <strong>that barcode number</strong> to
-Open Food Facts, a free public food database, and receives the product's name in return.
-The name is then saved on your device so the same barcode is never looked up twice.</p>
-<p>Only the barcode number is sent. No information about you, your device, or anything else
-in your pantry is included. Open Food Facts will see the request and, as with any internet
-request, your device's IP address. Their handling of that is covered by their own privacy
-policy.</p>
-<p>Product data from Open Food Facts is used under the Open Database Licence.</p>
-<p>If you never scan a barcode, this never happens.</p>
+<h3>Barcode lookup</h3>
 
-<h3>2. Importing a recipe from a link</h3>
-<p>When you paste a recipe link and choose to import it, the app fetches <strong>that
-page</strong> so it can read the recipe from it. This is the same request your web browser
-would make when visiting the page. The website you are importing from will see the request
-and your device's IP address.</p>
-<p>Only the address you paste is requested. Nothing about you or your data is sent to that
-site.</p>
-<p>If you never import a recipe from a link, this never happens.</p>
+<p>On a cache miss, the app sends the product barcode to Open Food Facts to look up product details. Open Food Facts receives the request, including the app&#x27;s user-agent and the connection&#x27;s IP address. The app caches successful results locally. Product data is used under the Open Database Licence.</p>
 
-<h2>Permissions the app asks for</h2>
-<p><strong>Camera</strong> &mdash; used solely to read barcodes when you open the scanner.
-The camera view is not recorded, stored, or transmitted; frames are examined on your device
-to find a barcode and then discarded. The app never accesses your photo library.</p>
-<p><strong>Notifications</strong> &mdash; used for reminders you switch on yourself:
-expiring-food alerts, cooking-step timers, and the optional weekly stock-take reminder.
-These are scheduled and delivered entirely by your own device. The app does not use push
-notifications, and does not register your device with any notification server. Nothing is
-sent anywhere to make a reminder appear.</p>
-<p>Both permissions are optional. The app works without either; you simply lose the feature
-that needs it.</p>
+<h3>Recipe import</h3>
 
-<h2>Feedback</h2>
-<p>If you tap "Send feedback", the message you type is sent to Sentry (sentry.io), the same service we use for crash reports. It is sent together with your app version and phone platform (iPhone or Android). It is not linked to a name, email or account, because the app has none, so don't put personal details in it. Sentry's servers also see your device's IP address when it arrives. Nothing is sent unless you press Send. We read feedback to fix problems and decide what to build next.</p>
+<p>When you import a recipe from a link, the app requests that URL. The site receives the requested address, the request headers and the connection&#x27;s IP address. The app reads the recipe from the response.</p>
 
-<h2>Crash reports</h2>
-<p>If the app crashes or hits an unexpected error, it sends a crash report to Sentry (sentry.io), a service we use to find and fix bugs. A report contains the error message and technical trace, your device model, operating system version and app version, and the time. It does not contain your pantry, lists, recipes, prices or anything you typed into the app. Sentry's servers also see your device's IP address when the report arrives. We do not use Sentry to track you, and the reports are not linked to a name, email or account, because the app has none. Crash reports are only sent from the released app, not during development.</p>
+<h3>ML Kit metrics</h3>
 
-<h2>What the app does not do</h2>
-<p>To be explicit, since these are common and we do none of them:</p>
-<ul>
-  <li>No user accounts, sign-in, or profile</li>
-  <li>No analytics or usage tracking. The only data the app sends about itself is anonymous crash reports and any feedback you choose to send (see above)</li>
-  <li>No advertising, and no advertising or tracking SDKs</li>
-  <li>No selling, renting, or sharing of your data &mdash; there is no data of yours in our
-      possession to sell</li>
-  <li>No location tracking</li>
-  <li>No access to your contacts, photos, files, or other apps</li>
-  <li>No third-party code that collects information about you, other than the Sentry crash reporter described above</li>
-</ul>
+<p>Uneaten uses ML Kit for receipt recognition and for barcode scanning on Android. The receipt scanner does not upload the photo or receipt text. Google documents that ML Kit sends usage and performance metrics to Google for diagnostics and SDK improvement. Google lists examples including app and device information, per-installation identifiers, processing times and error codes. The SDK may also contact Google for updates and compatibility information. <a href="https://developers.google.com/ml-kit/terms">Google ML Kit terms and privacy</a></p>
 
-<h2>Children</h2>
-<p>The app is a household food-organisation tool with no social features and no user-generated
-content shared between people. It is not directed at children
-specifically, and collects no personal information from anyone regardless of age. The only data sent is the anonymous crash reports and optional feedback described above.</p>
+<h3>Crash and error reports</h3>
 
-<h2>Changes to this policy</h2>
-<p>If the app gains a feature that changes any of the above &mdash; cloud sync and backup
-being the obvious future candidate &mdash; this policy will be updated before that feature
-ships, and the change will be described here rather than quietly amended. Any such feature
-would be something you opt into.</p>
+<p>In released builds configured with Sentry, Uneaten sends crash and error reports to Sentry to help diagnose problems. Reports can include technical traces, device model, operating system, app version and timing. The app configures Sentry to remove user fields, free-text error details and other fields that could contain pantry or receipt data. Sentry receives the connection&#x27;s IP address when a report arrives.</p>
 
-<h2>Contact</h2>
-<p>Questions about this policy: <a href="mailto:uneatenapp@gmail.com">uneatenapp@gmail.com</a></p>
+<h3>Feedback you submit</h3>
 
-<footer>
-  Uneaten &middot; This page is also the app's support contact address for the App Store
-  and Google Play.
-</footer>
+<p>When you submit feedback, the app sends the message you wrote, the app version and your platform to Sentry when it is enabled. The form has no separate name or email field. If Sentry is off, the app opens a draft to <a href="mailto:uneatenapp@gmail.com">uneatenapp@gmail.com</a> in your email app. If you send that draft, your email address and any details you include are visible to the recipient.</p>
+
+<h3>Sharing a summary or opening the policy</h3>
+
+<p>If you share a summary, Uneaten hands the summary image to your device&#x27;s share sheet. You choose where to send it. Opening the Privacy Policy in Settings opens the hosted policy page, which receives a normal web request.</p>
+
+<h2>Permissions</h2>
+
+<p><strong>Camera</strong> — used to scan product barcodes and photograph grocery receipts when you choose those features. Barcode frames are processed on the device. Receipt photos are handled as described above.</p>
+
+<p><strong>Notifications</strong> — used for expiring-food reminders, cooking timers and the optional weekly stock-take reminder. These notifications are scheduled on your device and do not use push notifications.</p>
+
+<p>Both permissions are optional.</p>
+
+<h2>Advertising and children</h2>
+
+<p>Uneaten has no advertising, advertising SDKs or location tracking. It is a household food-organisation tool and is not directed specifically at children. The data practices described above apply to all users.</p>
+
+<h2>Changes and contact</h2>
+
+<p>This page will be updated when Uneaten&#x27;s data practices change. For privacy questions, email <a href="mailto:uneatenapp@gmail.com">uneatenapp@gmail.com</a>.</p>
 
 </div>
 </body>
