@@ -45,19 +45,19 @@
 
 <h1>Privacy Policy</h1>
 
-<p class="meta">Uneaten &middot; Last updated 11 December 2026</p>
+<p class="meta">Uneaten &middot; Last updated 17 December 2026</p>
 
 <p>Uneaten is developed by Ben Mahoney, an individual developer based in Australia.</p>
 
 <h2>The short version</h2>
 
-<p>Uneaten stores your pantry, shopping lists, recipes and saved purchases on your device. There are no accounts or cloud sync. Barcode lookup, recipe import, ML Kit diagnostics, crash reports and feedback can send data off your device, as described below. You can also choose to share a summary using your device&#x27;s share sheet.</p>
+<p>Uneaten stores your pantry, shopping lists, recipes and saved purchases on your device. There are no accounts or cloud sync. Barcode lookup, recipe import, ML Kit diagnostics, crash reports and feedback can send data off your device, as described below. You can also choose to share a summary using your device&#x27;s share sheet. To stop the app sending data by itself, turn on Stay on this phone in Settings.</p>
 
 <h2>What the app stores</h2>
 
 <p>Uneaten uses a local SQLite database for pantry items, shopping lists, shops, prices, recipes, waste records, settings and cached barcode lookups. Your operating system may include app data in device backups, depending on your settings.</p>
 
-<p>When you photograph a grocery receipt, the app puts the photo in its cache. Google ML Kit reads the text on your device. The app attempts to delete the photo after recognition succeeds or fails. The file may remain in the cache if deletion fails or the app is interrupted. The full receipt text stays in memory during review. When you confirm a save, SQLite records the selected purchase details, the receipt total and shop when available, and a SHA-256 hash of the receipt text for duplicate detection.</p>
+<p>When you photograph a grocery receipt or choose a receipt photo, the app processes the picker copy. The original library photo stays in your photo library. Google ML Kit reads the text on your device. The app attempts to delete the photo after recognition succeeds or fails. The file may remain in the cache if deletion fails or the app is interrupted. The full receipt text stays in memory during review. If the receipt prints product codes, the app looks some of them up to find full product names, as described under Barcode lookup. When you confirm a save, SQLite records the selected purchase details, the receipt total and shop when available, and a SHA-256 hash of the receipt text for duplicate detection.</p>
 
 <p>“Clear all data” in Settings deletes saved pantry items, shopping lists, recipes, receipt records, prices and waste history. Uninstalling removes the app&#x27;s local storage. These actions do not delete device backups or records already sent to external services. For questions about submitted feedback or deletion, email <a href="mailto:uneatenapp@gmail.com">uneatenapp@gmail.com</a>.</p>
 
@@ -65,7 +65,7 @@
 
 <h3>Barcode lookup</h3>
 
-<p>On a cache miss, the app sends the product barcode to Open Food Facts to look up product details. Open Food Facts receives the request, including the app&#x27;s user-agent and the connection&#x27;s IP address. The app caches successful results locally. Product data is used under the Open Database Licence.</p>
+<p>When you scan a barcode, or a receipt you are reviewing prints product codes beside items with shortened names, the app sends those barcodes to Open Food Facts to look up product details, unless it already has them. Each barcode is sent on its own, without the shop, prices, quantities, total or any other receipt text. Barcodes from one receipt are sent close together from the same connection, so they could be linked to each other. Open Food Facts receives the request, including the app&#x27;s user-agent and the connection&#x27;s IP address. The app caches successful results locally. Product data is used under the Open Database Licence.</p>
 
 <h3>Recipe import</h3>
 
@@ -73,7 +73,7 @@
 
 <h3>ML Kit metrics</h3>
 
-<p>Uneaten uses ML Kit for receipt recognition and for barcode scanning on Android. The receipt scanner does not upload the photo or receipt text. Google documents that ML Kit sends usage and performance metrics to Google for diagnostics and SDK improvement. Google lists examples including app and device information, per-installation identifiers, processing times and error codes. The SDK may also contact Google for updates and compatibility information. <a href="https://developers.google.com/ml-kit/terms">Google ML Kit terms and privacy</a></p>
+<p>Uneaten uses ML Kit for receipt recognition and for barcode scanning on Android. The receipt scanner does not upload the photo or receipt text. Product codes are looked up as described above. Google documents that ML Kit sends usage and performance metrics to Google for diagnostics and SDK improvement. Google lists examples including app and device information, per-installation identifiers, processing times and error codes. The SDK may also contact Google for updates and compatibility information. <a href="https://developers.google.com/ml-kit/terms">Google ML Kit terms and privacy</a></p>
 
 <h3>Crash and error reports</h3>
 
@@ -86,6 +86,21 @@
 <h3>Sharing a summary or opening the policy</h3>
 
 <p>If you share a summary, Uneaten hands the summary image to your device&#x27;s share sheet. You choose where to send it. Opening the Privacy Policy in Settings opens the hosted policy page, which receives a normal web request.</p>
+
+<h2>Keeping everything on your phone</h2>
+
+<p>From build 30, Settings has a switch called Stay on this phone. It is off unless you turn it on. While it is on:</p>
+
+<ul>
+<li>Barcodes and receipt product codes are not sent to Open Food Facts. Scanning only knows products you have scanned or named before, and asks you to name new ones.</li>
+<li>Recipe links are not opened.</li>
+<li>Crash and error reports are not sent.</li>
+<li>On iPhone, receipt photos are read by Apple&#x27;s on-device text reader. Google ML Kit is not used.</li>
+</ul>
+
+<p>On Android, receipt and barcode scanning still use ML Kit, which can send Google the technical metrics described above. It does not send your photos, receipts or food.</p>
+
+<p>Some things still go online, but only when you choose them: feedback you send from your own email app, a summary you share, and opening the privacy policy. The switch does not delete anything already sent, and your phone&#x27;s own backups follow your phone&#x27;s settings.</p>
 
 <h2>Permissions</h2>
 
